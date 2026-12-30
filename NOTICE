@@ -16,7 +16,8 @@ All other code was written for this tool.
 lib/achievements.json: ids and hidden flags come from SumoNoir Achievements (github.com/Sumo1433), MIT License, see below.
 Names, descriptions and PS5 rarity were taken from the public trophy list on PSNProfiles on 30 December 2026.
 
-No game files or official game pictures are part of the tool. The pictures in parody-art, also seen in the screenshots,
+No game files or official game pictures are part of the tool. docs/images/unlock-in-game.jpg is a screenshot of the game, shown
+only to demonstrate the popup. The pictures in parody-art, also seen in the screenshots,
 are a fan parody: the poster and wide cover by FonkyFlav (reddit.com/user/FonkyFlav), changed to fit Steam, and the
 background and logo by m0nxyz. They are not covered by the GPL. "Grand Theft Auto" and its artwork belong to Rockstar Games / Take-Two.
 This tool is not affiliated with Rockstar Games, Take-Two, Valve, Sony, PSNProfiles or any port.

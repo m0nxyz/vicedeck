@@ -11,7 +11,7 @@
 
 ## Not fully tested yet
 
-- Unlock popups were tested with sample unlocks, not yet with an unlock earned while playing.
+- A real unlock while playing was tested in Larp More Better only. The other ports were tested with sample unlocks.
 - Nerr, Shadder and MiniXS are recognised by file name only.
 - Steam's Big Picture mode was not tested.
 

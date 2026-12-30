@@ -66,8 +66,16 @@ counts once, with the earlier date.
 They are not real Steam achievements. You see them in Steam on your own PC, but they are not on your profile and your
 friends cannot see them.
 
-The popups have only been tested with sample unlocks so far, not with one earned while playing. Big Picture mode has not
-been tested either. If you try one of these, [say how it went](https://github.com/m0nxyz/vicedeck/issues/new/choose).
+![Steam's popup for In The Beginning... in the bottom right corner of the game](docs/images/unlock-in-game.jpg)
+
+This is a real unlock in Larp More Better on 31 December 2026: one cocktail at the Ocean View rooftop bar, and Steam's
+popup came up in the corner. The achievement was on the page in Steam afterwards.
+
+Larp More Better also reads what you already did in your save. In that test, nine older achievements showed up as well.
+They have no date and get no popup.
+
+The other ports have not been tested with a real unlock yet, and neither has Big Picture mode. If you try one of these,
+[say how it went](https://github.com/m0nxyz/vicedeck/issues/new/choose).
 
 ## What it changes on your PC
 
