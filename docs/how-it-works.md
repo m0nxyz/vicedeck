@@ -39,6 +39,6 @@ unlocks from the last five minutes get a popup, so loading an old save does not 
 | `lib/notify.js` | popups and the Play button |
 | `lib/live-sync.js` | adds or removes the shortcut while Steam is open |
 | `lib/steam-inject.mjs` | the connection to Steam |
-| `lib/pictures.mjs`, `scripts/art.ps1` | artwork |
+| `lib/pictures.mjs`, `scripts/art.ps1`, `scripts/parody.ps1` | artwork |
 | `play.vbs`, `watch.vbs` | start the port and the helper without a window |
 | `tests/test.mjs` | tests |

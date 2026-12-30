@@ -36,4 +36,6 @@ test('imports the largest saved trophy pictures and never replaces a picture wit
  assert.deepEqual(importIcons(page, path.join(d, 'icons'), 4), [3, 4]); assert.deepEqual(fs.readdirSync(path.join(d, 'icons')), ['1.png', '2.png']); assert.equal(fs.readFileSync(path.join(d, 'icons/1.png')).readUInt32BE(16), 112);
  const own = path.join(d, 'own'), reply = {good: new Response(png(600)), html: new Response('<html>'), gone: new Response('', {status: 404})}; fs.mkdirSync(own); fs.writeFileSync(path.join(own, 'html.png'), 'mine');
  assert.deepEqual(await download(own, ['good', 'html', 'gone'].map(n => ({name: n + '.png', url: n})), async u => reply[u]), ['html.png', 'gone.png']); assert.equal(fs.readFileSync(path.join(own, 'html.png'), 'utf8'), 'mine');
+ const other = {jpg: Buffer.concat([Buffer.from([0xff, 0xd8]), Buffer.alloc(20)]), webp: Buffer.from('RIFF1234WEBP567890'), page: Buffer.from('<!DOCTYPE html><title>Just a moment')};
+ assert.deepEqual(await download(own, Object.keys(other).map(n => ({name: n, url: n})), async u => new Response(other[u])), ['page']);
 });
