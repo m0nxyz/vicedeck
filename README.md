@@ -23,7 +23,7 @@ with a launch option window, an achievements page and unlock popups, styled to m
 
 > [!IMPORTANT]
 > Use it only with a game you legally own. ViceDeck does **not** include or download the game or any port.
-> No game pictures ship with it either: it makes them from your own game, or gets them from SteamGridDB if you ask it to.
+> The game's pictures are not part of the tool either: it makes them from your own game, or gets them from SteamGridDB if you ask it to.
 
 ## Screenshots
 
@@ -34,7 +34,7 @@ with a launch option window, an achievements page and unlock popups, styled to m
   </tr>
 </table>
 
-<sub>Real windows in Steam. The game's pictures were replaced with a plain trophy for these screenshots.</sub>
+<sub>Real windows in Steam. The game artwork shown belongs to Rockstar Games and is not part of the tool.</sub>
 
 ## Features
 

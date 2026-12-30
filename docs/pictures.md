@@ -1,6 +1,6 @@
 # Pictures
 
-No game pictures are included, because they belong to Rockstar Games. ViceDeck works without them: the cover, banner and logo
+The game's pictures are not part of the tool, because they belong to Rockstar Games. ViceDeck works without them: the cover, banner and logo
 are made on your PC from the game's own `xbs_splash.png`, and every achievement shows the game's icon.
 
 ## The easy way
