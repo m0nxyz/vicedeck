@@ -30,6 +30,7 @@ Put them in these places, then run `Add GTA VI to Steam.cmd` again. [Rockstar's 
 | Banner | `own/hero.png` or `own/hero.jpg` | 3840x1240 or 1920x620 |
 | Logo | `own/logo.png` | transparent |
 | Wide cover | `own/wide.png` | 920x430 |
+| Small icon in the game list | `own/icon.png` | square, transparent |
 | Achievements | `lib/icons/1.png` to `54.png` | square, 112x112 or larger |
 
 Please do not publish these pictures with the code. Git already skips the `own`, `art` and `lib/icons` folders.

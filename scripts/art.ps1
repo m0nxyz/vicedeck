@@ -1,5 +1,5 @@
 # Makes Steam's cover, banner, logo and wide images from the game's own splash screen.
-# A cover.png, hero.png (or .jpg), logo.png or wide.png in the "own" folder is used instead of the one made here.
+# A cover.png, hero.png (or .jpg), logo.png, wide.png or icon.png in the "own" folder is used instead of the one made here.
 param([string]$Game, [string]$Out, [string]$Own)
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Drawing
@@ -57,7 +57,8 @@ $g.DrawImage($logo, 124, 444, 800, 620); $big = $b
 New-Canvas 600 900; $g.DrawImage($big, (New-Object Drawing.Rectangle 0, 0, 600, 900)); $b.Save((Join-Path $Out 'cover.png'), 'Png')
 Copy-Item (Join-Path $Game 'xbs_logo_150.png') (Join-Path $Out 'icon.png')
 if ($Own) {
- foreach ($n in 'cover.png', 'logo.png', 'wide.png') { if (Test-Path (Join-Path $Own $n)) { Copy-Item (Join-Path $Own $n) (Join-Path $Out $n) } }
+ foreach ($n in 'cover.png', 'logo.png', 'wide.png', 'icon.png') { if (Test-Path (Join-Path $Own $n)) { Copy-Item (Join-Path $Own $n) (Join-Path $Out $n) } }
+ (Get-Item (Join-Path $Out 'cover.png')).LastWriteTime = Get-Date # a copy keeps its old date, and Steam would then show the cover it remembers for that date
  $n = 'hero.png', 'hero.jpg' | Where-Object { Test-Path (Join-Path $Own $_) } | Select-Object -First 1
  if ($n) { $file = [Drawing.Image]::FromFile((Join-Path $Own $n)); New-Canvas 1920 620; $g.DrawImage($file, (New-Object Drawing.Rectangle 0, 0, 1920, 620)); $file.Dispose(); $b.Save((Join-Path $Out 'hero.jpg'), $jpg, $q) } # the size of Steam's own banners: Steam shrinks larger ones badly
 }

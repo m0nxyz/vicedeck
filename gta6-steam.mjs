@@ -67,7 +67,7 @@ async function liveSync(steam, item) {
 
 const makeArt = game => execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(HERE, 'scripts', 'art.ps1'), '-Game', game, '-Out', ART, '-Own', path.join(HERE, 'own')]);
 // One picture per call: Steam's reply times out on several large ones.
-async function sendArt(steam, appid) { for (const [type, n] of ['cover.png', 'hero.jpg', 'logo.png', 'wide.png'].entries()) await liveSync(steam, {appid, artOnly: true, art: [{type, ext: n.slice(-3), b64: fs.readFileSync(artFile(n), 'base64')}]}); }
+async function sendArt(steam, appid) { for (const [type, n] of ['cover.png', 'hero.jpg', 'logo.png', 'wide.png'].entries()) await liveSync(steam, {appid, artOnly: true, art: [{type, ext: n.slice(-3), b64: fs.readFileSync(artFile(n), 'base64')}]}); await steam.evaluateShared(`SteamClient.Apps.SetShortcutIcon(${appid}, ${JSON.stringify(artFile('icon.png'))}); 1`); }
 
 async function pictures(ask, page) {
  const own = path.join(HERE, 'own'), had = fs.existsSync(own) ? fs.readdirSync(own).filter(n => /^(cover|hero|logo|wide)\.(png|jpg)$/i.test(n)) : [];
@@ -119,7 +119,7 @@ async function add(ask) {
   const account = Number(reg('HKCU\\Software\\Valve\\Steam\\ActiveProcess', 'ActiveUser')), vdf = path.join(steamDir(), 'userdata', String(account), 'config', 'shortcuts.vdf');
   if (fs.existsSync(vdf)) fs.copyFileSync(vdf, path.join(HERE, `shortcuts-backup-${Date.now()}.vdf`));
   const list = added(), old = list.find(g => g.name === TITLE) || list[0], rest = list.filter(g => g !== old);
-  const appid = await liveSync(steam, {appid: old?.appid, name: TITLE, exe: `"${path.join(process.env.SystemRoot, 'System32', 'wscript.exe')}"`, startDir: `"${HERE}"`, options: optionsFor(picked[0].exe), icon: art && path.join(ART, 'icon.png'), taken: rest.map(g => g.appid)});
+  const appid = await liveSync(steam, {appid: old?.appid, name: TITLE, exe: `"${path.join(process.env.SystemRoot, 'System32', 'wscript.exe')}"`, startDir: `"${HERE}"`, options: optionsFor(picked[0].exe), taken: rest.map(g => g.appid)});
   const game = {appid, name: TITLE, ports: picked.map(p => ({name: picked.filter(x => x.name === p.name).length > 1 ? `${p.name} (${path.basename(p.dir)})` : p.name, exe: p.exe})), last: Math.max(0, ...list.map(g => g.last || 0)), seconds: list.reduce((n, g) => n + (g.seconds || 0), 0)};
   saveAdded([game, ...rest]);
   if (art) await sendArt(steam, appid);
