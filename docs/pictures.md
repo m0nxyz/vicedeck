@@ -10,7 +10,7 @@ Run `Download pictures.cmd` and choose a look. You can switch at any time by run
 | Choice | What you get |
 |---|---|
 | **1. Official** | the GTA VI cover, banner, logo and wide cover, and the 54 PS5 achievement pictures |
-| **2. Claude Theft Auto** | the parody look from the screenshots. Downloaded from Image Chest ([cover](https://cdn.imgchest.com/files/54e677729343.jpg), [banner](https://cdn.imgchest.com/files/edec52c4cc80.webp), [logo](https://cdn.imgchest.com/files/97b4f553cd29.webp), [wide cover](https://cdn.imgchest.com/files/ea7801a19125.jpg)) and fitted to Steam's sizes on your PC. Achievement pictures you already have stay |
+| **2. Claude Theft Auto** | the parody look from the screenshots. It comes with the tool, so nothing is downloaded. Achievement pictures you already have stay |
 
 With the official look:
 

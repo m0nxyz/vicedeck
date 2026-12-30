@@ -8,13 +8,12 @@
 //   node gta6-steam.mjs test       show a sample popup
 import fs from 'node:fs';
 import net from 'node:net';
-import os from 'node:os';
 import path from 'node:path';
 import readline from 'node:readline/promises';
 import {execFileSync, spawn} from 'node:child_process';
 import {SteamInjector, steamLaunchArgs} from './lib/steam-inject.mjs';
 import {findPorts, portAt, progressFile, note, achievements, freshUnlocks} from './lib/ports.mjs';
-import {TROPHIES, PARODY, download, findPage, importIcons} from './lib/pictures.mjs';
+import {TROPHIES, download, findPage, importIcons} from './lib/pictures.mjs';
 
 const HERE = import.meta.dirname, TITLE = 'Grand Theft Auto VI', DB = path.join(HERE, 'added.json'), ART = path.join(HERE, 'art');
 const file = (...p) => fs.readFileSync(path.join(HERE, ...p), 'utf8'), sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -72,19 +71,10 @@ async function sendArt(steam, appid) { for (const [type, n] of ['cover.png', 'he
 
 async function pictures(ask, page) {
  const own = path.join(HERE, 'own'), had = fs.existsSync(own) ? fs.readdirSync(own).filter(n => /^(cover|hero|logo|wide)\.(png|jpg)$/i.test(n)) : [];
- console.log('Which look do you want?\n  1. Official: the GTA VI cover, banner and logo, downloaded from SteamGridDB\n  2. Claude Theft Auto: the parody look, downloaded from Image Chest');
+ console.log('Which look do you want?\n  1. Official: the GTA VI cover, banner and logo, downloaded from SteamGridDB\n  2. Claude Theft Auto: the parody art that comes with this tool');
  const look = (await ask(had.length ? `1 or 2 replaces ${had.join(', ')} in the "own" folder. Enter = keep them: ` : '1 or 2 (Enter = 1): ')).trim() || (had.length ? '' : '1');
  if (look === '1') { console.log('Downloading cover, banner, logo and wide cover...'); await download(own); }
- else if (look === '2') {
-  console.log('Downloading the Claude Theft Auto pictures...');
-  const raw = fs.mkdtempSync(path.join(os.tmpdir(), 'vicedeck-'));
-  try {
-   if ((await download(raw, PARODY)).length) throw Error('Not every picture could be downloaded, so nothing was changed. Try again later, or choose 1.');
-   try { execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(HERE, 'scripts', 'parody.ps1'), '-From', raw, '-To', own], {windowsHide: true, stdio: 'pipe'}); }
-   catch (e) { throw Error('Windows could not open the pictures. Install "WebP Image Extensions" from the Microsoft Store and try again.\n' + String(e.stderr || e.message).trim().split('\n')[0]); }
-   fs.rmSync(path.join(own, 'hero.jpg'), {force: true});
-  } finally { fs.rmSync(raw, {recursive: true, force: true}); }
- }
+ else if (look === '2') { for (const n of ['cover.png', 'hero.png', 'logo.png', 'wide.png']) fs.cpSync(path.join(HERE, 'parody-art', n), path.join(own, n)); console.log('Claude Theft Auto art is ready.'); }
  else console.log('Kept your pictures.');
 
  const folders = [reg('HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders', '{374DE290-123F-4565-9164-39C4925E467B}'), path.join(process.env.USERPROFILE || '', 'Downloads'), HERE].filter(Boolean);

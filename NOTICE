@@ -8,8 +8,8 @@ All other code was written for this tool.
 lib/achievements.json: ids and hidden flags come from SumoNoir Achievements (github.com/Sumo1433), MIT License, see below.
 Names, descriptions and PS5 rarity were taken from the public trophy list on PSNProfiles on 30 December 2026.
 
-No game files or game pictures are part of the tool. The Claude Theft Auto pictures it can download, also seen in the
-screenshots, are a fan parody by an unknown maker. They are not covered by this project's license. "Grand Theft Auto" and its artwork belong to Rockstar Games / Take-Two.
+No game files or official game pictures are part of the tool. The pictures in parody-art, also seen in the screenshots,
+are a fan parody by an unknown maker. They are not covered by this project's license. "Grand Theft Auto" and its artwork belong to Rockstar Games / Take-Two.
 This tool is not affiliated with Rockstar Games, Take-Two, Valve, Sony, PSNProfiles or any port.
 
 --- SumoNoir Achievements, MIT License ---
