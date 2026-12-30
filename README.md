@@ -101,7 +101,8 @@ node gta6-steam.mjs remove           take the game out of Steam
 - [SumoNoir](https://github.com/Sumo1433) for the Achievements mod and its achievement ids.
 - nativecoruscant, r_dsgnd and mipai for the artwork they shared on [SteamGridDB](https://www.steamgriddb.com/game/5309313).
 - [PSNProfiles](https://psnprofiles.com/trophies/43531-grand-theft-auto-vi) for the trophy list and the PS5 rarity numbers.
-- Claude Theft Auto was going around online and we don't know who made it. If it's yours, [tell us](https://github.com/m0nxyz/vicedeck/issues/new/choose) and we will credit you or take it out.
+- [FonkyFlav](https://www.reddit.com/user/FonkyFlav/) made the Claude Theft Auto poster and wide cover. Both were cropped to fit Steam, and the Rockstar badge was removed.
+- [m0nxyz](https://github.com/m0nxyz) made the Claude Theft Auto background and logo.
 
 ## License
 

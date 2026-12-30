@@ -9,7 +9,8 @@ lib/achievements.json: ids and hidden flags come from SumoNoir Achievements (git
 Names, descriptions and PS5 rarity were taken from the public trophy list on PSNProfiles on 30 December 2026.
 
 No game files or official game pictures are part of the tool. The pictures in parody-art, also seen in the screenshots,
-are a fan parody by an unknown maker. They are not covered by this project's license. "Grand Theft Auto" and its artwork belong to Rockstar Games / Take-Two.
+are a fan parody: the poster and wide cover by FonkyFlav (reddit.com/user/FonkyFlav), changed to fit Steam, and the
+background and logo by m0nxyz. They are not covered by this project's license. "Grand Theft Auto" and its artwork belong to Rockstar Games / Take-Two.
 This tool is not affiliated with Rockstar Games, Take-Two, Valve, Sony, PSNProfiles or any port.
 
 --- SumoNoir Achievements, MIT License ---
