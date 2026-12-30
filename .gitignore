@@ -1,0 +1,9 @@
+# made on your PC
+added.json
+log.txt
+game-output.txt
+shortcuts-backup-*.vdf
+art/
+# Rockstar's pictures: do not publish
+own/
+lib/icons/
