@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/banner.svg" alt="ViceDeck" width="100%"></p>
+<p align="center"><img src="docs/images/banner.jpg" alt="ViceDeck: all your ports, one Steam library" width="100%"></p>
 
 <p align="center">
   <a href="https://github.com/m0nxyz/vicedeck/archive/refs/heads/main.zip">Download</a> &nbsp;·&nbsp;
