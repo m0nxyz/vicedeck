@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import {findPorts, note, progressFile, achievements, freshUnlocks} from './lib/ports.mjs';
-import {download, findPage, importIcons} from './lib/pictures.mjs';
+import {findPorts, note, progressFile, achievements, freshUnlocks} from '../lib/ports.mjs';
+import {download, findPage, importIcons} from '../lib/pictures.mjs';
 test('finds ports, ignores bare engines, flags unfinished setups, reads unlocks', t => {
  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'gta6-')); t.after(() => fs.rmSync(d, {recursive: true, force: true}));
  const put = (f, s = '') => { f = path.join(d, f); fs.mkdirSync(path.dirname(f), {recursive: true}); fs.writeFileSync(f, s); return f; };

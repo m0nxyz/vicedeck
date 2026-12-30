@@ -65,7 +65,7 @@ async function liveSync(steam, item) {
  return r.appid;
 }
 
-const makeArt = game => execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(HERE, 'art.ps1'), '-Game', game, '-Out', ART, '-Own', path.join(HERE, 'own')]);
+const makeArt = game => execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', path.join(HERE, 'scripts', 'art.ps1'), '-Game', game, '-Out', ART, '-Own', path.join(HERE, 'own')]);
 // One picture per call: Steam's reply times out on several large ones.
 async function sendArt(steam, appid) { for (const [type, n] of ['cover.png', 'hero.jpg', 'logo.png', 'wide.png'].entries()) await liveSync(steam, {appid, artOnly: true, art: [{type, ext: n.slice(-3), b64: fs.readFileSync(artFile(n), 'base64')}]}); }
 

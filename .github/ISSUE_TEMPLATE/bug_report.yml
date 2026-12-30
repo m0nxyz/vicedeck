@@ -1,0 +1,27 @@
+name: Bug report
+description: Something does not work
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, and what did you expect? A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: port
+    attributes:
+      label: Port and version
+      placeholder: Larp More Better 0.9.1
+  - type: input
+    id: steam
+    attributes:
+      label: Steam version
+      description: In Steam, open Help, then About Steam.
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of log.txt
+      description: It is in the ViceDeck folder. Remove your Windows user name if it is in there.
+      render: text

@@ -1,0 +1,11 @@
+name: New port or idea
+description: Ask for a port or suggest something
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: For a port, add a link to it and the name of its .exe file.
+    validations:
+      required: true

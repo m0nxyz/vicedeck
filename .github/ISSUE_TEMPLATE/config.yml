@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Known issues
+    url: https://github.com/m0nxyz/vicedeck/blob/main/docs/known-issues.md
+    about: Your problem may already have an answer here.
