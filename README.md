@@ -106,7 +106,11 @@ node gta6-steam.mjs remove           take the game out of Steam
 
 ## License
 
-[Apache 2.0](LICENSE). If you share a copy, keep the [NOTICE](NOTICE) file and the credit to Taiga.
+ViceDeck is under the [GNU GPL, version 3 or later](LICENSE). You can use, change and share it. If you share a changed
+version, or a program that uses this code, it has to be open source under the GPL too.
+
+The parts that come from Taiga Launcher were released under [Apache 2.0](licenses/Apache-2.0.txt). Keep the
+[NOTICE](NOTICE) file and the credit to Taiga in any copy. The Claude Theft Auto pictures are not covered by the GPL.
 
 ViceDeck is not affiliated with Rockstar Games, Take-Two, Valve or any of the ports. "Grand Theft Auto" belongs to
 Take-Two Interactive.

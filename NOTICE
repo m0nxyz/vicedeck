@@ -1,6 +1,14 @@
 ViceDeck
+Copyright (C) 2026 m0nxyz
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as
+published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+It comes WITHOUT ANY WARRANTY. See LICENSE for the full text.
+
 Based on Taiga Launcher, created by Taiga (GabrielTaiga), https://github.com/GabrielTaiga/Taiga-Launcher-for-Steam
-MODIFIED, not an official release of Taiga Launcher. Licensed under the Apache License 2.0 (see LICENSE).
+MODIFIED, not an official release of Taiga Launcher. Taiga Launcher is licensed under the Apache License 2.0
+(see licenses/Apache-2.0.txt), which still applies to the parts taken from it. Where Taiga's own notice below says "LICENSE",
+it means that file. ViceDeck up to commit 303b267 was released under the Apache License 2.0.
 
 Changed files: lib/steam-inject.mjs, lib/notify.js and lib/live-sync.js come from Taiga Launcher and were changed for this tool.
 All other code was written for this tool.
@@ -10,7 +18,7 @@ Names, descriptions and PS5 rarity were taken from the public trophy list on PSN
 
 No game files or official game pictures are part of the tool. The pictures in parody-art, also seen in the screenshots,
 are a fan parody: the poster and wide cover by FonkyFlav (reddit.com/user/FonkyFlav), changed to fit Steam, and the
-background and logo by m0nxyz. They are not covered by this project's license. "Grand Theft Auto" and its artwork belong to Rockstar Games / Take-Two.
+background and logo by m0nxyz. They are not covered by the GPL. "Grand Theft Auto" and its artwork belong to Rockstar Games / Take-Two.
 This tool is not affiliated with Rockstar Games, Take-Two, Valve, Sony, PSNProfiles or any port.
 
 --- SumoNoir Achievements, MIT License ---

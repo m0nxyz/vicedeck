@@ -1,4 +1,4 @@
-// GTA VI to Steam. Based on Taiga Launcher by Taiga (GabrielTaiga), see NOTICE.
+// GTA VI to Steam. Based on Taiga Launcher by Taiga (GabrielTaiga), see NOTICE. License: GPL-3.0-or-later.
 //   node gta6-steam.mjs            find ports and add them to Steam as one game with launch options
 //   node gta6-steam.mjs autostart  keep the achievements panel in Steam, also after restarts (add does this too)
 //   node gta6-steam.mjs autostart off

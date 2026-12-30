@@ -25,3 +25,4 @@ Take these from the port's own documentation or files, not from a guess.
 - If you changed `lib/panel.js`, run `node gta6-steam.mjs autostart` and look at the page in Steam, small and maximised.
 - Do not add game files, ports or Rockstar artwork.
 - Keep the credits in `NOTICE`.
+- What you add is released under the same license as ViceDeck, the GNU GPL version 3 or later.
