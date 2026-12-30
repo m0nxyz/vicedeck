@@ -1,11 +1,18 @@
 # Pictures
 
-The game's pictures are not part of the tool, because they belong to Rockstar Games. ViceDeck works without them: the cover, banner and logo
-are made on your PC from the game's own `xbs_splash.png`, and every achievement shows the game's icon.
+The game's official pictures are not part of the tool, because they belong to Rockstar Games. ViceDeck works without them: the cover, banner and logo
+are made on your PC from the game's own `xbs_splash.png`, and every achievement shows a plain trophy.
 
 ## The easy way
 
-Run `Download pictures.cmd`:
+Run `Download pictures.cmd` and choose a look. You can switch at any time by running it again.
+
+| Choice | What you get |
+|---|---|
+| **1. Official** | the GTA VI cover, banner, logo and wide cover, and the 54 PS5 achievement pictures |
+| **2. Claude Theft Auto** | the parody look from the screenshots. It comes with the tool, so nothing is downloaded. Achievement pictures you already have stay |
+
+With the official look:
 
 1. It downloads the cover, banner, logo and wide cover from [SteamGridDB](https://www.steamgriddb.com/game/5309313).
 2. It opens the [PS5 trophy list on PSNProfiles](https://psnprofiles.com/trophies/43531-grand-theft-auto-vi). That site does not let scripts in, so save the page yourself: Ctrl+S, "Webpage, Complete", in Downloads. ViceDeck takes the 54 achievement pictures out of it.

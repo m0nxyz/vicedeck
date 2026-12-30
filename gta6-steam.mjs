@@ -71,13 +71,16 @@ async function sendArt(steam, appid) { for (const [type, n] of ['cover.png', 'he
 
 async function pictures(ask, page) {
  const own = path.join(HERE, 'own'), had = fs.existsSync(own) ? fs.readdirSync(own).filter(n => /^(cover|hero|logo|wide)\.(png|jpg)$/i.test(n)) : [];
- if (had.length && !/^y/i.test(await ask(`The "own" folder already has ${had.join(', ')}. Replace with the downloaded ones? (y/n) `))) console.log('Kept your pictures.');
- else { console.log('Downloading cover, banner, logo and wide cover...'); await download(own); }
+ console.log('Which look do you want?\n  1. Official: the GTA VI cover, banner and logo, downloaded from SteamGridDB\n  2. Claude Theft Auto: the parody art that comes with this tool');
+ const look = (await ask(had.length ? `1 or 2 replaces ${had.join(', ')} in the "own" folder. Enter = keep them: ` : '1 or 2 (Enter = 1): ')).trim() || (had.length ? '' : '1');
+ if (look === '1') { console.log('Downloading cover, banner, logo and wide cover...'); await download(own); }
+ else if (look === '2') { for (const n of ['cover.png', 'hero.png', 'logo.png', 'wide.png']) fs.cpSync(path.join(HERE, 'parody-art', n), path.join(own, n)); console.log('Claude Theft Auto art is ready.'); }
+ else console.log('Kept your pictures.');
 
  const folders = [reg('HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Folders', '{374DE290-123F-4565-9164-39C4925E467B}'), path.join(process.env.USERPROFILE || '', 'Downloads'), HERE].filter(Boolean);
  if (page && !fs.existsSync(page)) throw Error('File not found: ' + page);
- page ||= findPage(folders);
- if (!page) {
+ if (look !== '2') page ||= findPage(folders);
+ if (!page && look !== '2') {
   // PSNProfiles only lets people in, not scripts, so the page is opened for the user to save.
   console.log(`\nThe achievement pictures are on a page only you can save. It opens in your browser now:\n  ${TROPHIES}\n  1. Press Ctrl+S.\n  2. Choose "Webpage, Complete" and save it in Downloads.`);
   spawn('explorer.exe', [TROPHIES], {detached: true, stdio: 'ignore'}).unref();
@@ -91,8 +94,9 @@ async function pictures(ask, page) {
  const game = added()[0]; if (!game) { console.log('\nPictures are ready. Now run "Add GTA VI to Steam.cmd".'); return; }
  console.log('Putting the pictures in Steam...');
  const {art} = findPorts(); if (!art) throw Error('The game folder with xbs_splash.png was not found.');
- makeArt(art); await readySteam(ask); await stopHelper();
- try { const steam = newInjector(); await connect(steam); try { await sendArt(steam, game.appid); } finally { steam.stop(); } } finally { await autostart(true); }
+ await readySteam(ask); await stopHelper();
+ // Connecting draws the page, so the art is made after it: otherwise Steam keeps the old cover under the new one's address.
+ try { const steam = newInjector(); await connect(steam); try { makeArt(art); await sendArt(steam, game.appid); } finally { steam.stop(); } } finally { await autostart(true); }
  console.log('Done. The new pictures are on the Steam page.');
 }
 
@@ -106,12 +110,12 @@ async function add(ask) {
  if (!picked.length) throw Error('No port is ready to play yet.');
  if (picked.some(p => !p)) throw Error('That number is not in the list.');
  const notReady = picked.find(p => p.problem); if (notReady) throw Error(`${notReady.name} is not ready: ${notReady.problem}.`);
- if (art) makeArt(art);
- else console.log('No game folder with artwork found: the entry will have no cover.');
+ if (!art) console.log('No game folder with artwork found: the entry will have no cover.');
 
  await readySteam(ask);
  const steam = newInjector(); await connect(steam);
  try {
+  if (art) makeArt(art);
   const account = Number(reg('HKCU\\Software\\Valve\\Steam\\ActiveProcess', 'ActiveUser')), vdf = path.join(steamDir(), 'userdata', String(account), 'config', 'shortcuts.vdf');
   if (fs.existsSync(vdf)) fs.copyFileSync(vdf, path.join(HERE, `shortcuts-backup-${Date.now()}.vdf`));
   const list = added(), old = list.find(g => g.name === TITLE) || list[0], rest = list.filter(g => g !== old);

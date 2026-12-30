@@ -23,9 +23,11 @@ with a launch option window, an achievements page and unlock popups, styled to m
 
 > [!IMPORTANT]
 > Use it only with a game you legally own. ViceDeck does **not** include or download the game or any port.
-> The game's pictures are not part of the tool either: it makes them from your own game, or gets them from SteamGridDB if you ask it to.
+> The game's official pictures are not part of the tool either. You choose the look: official, or the parody you see below.
 
 ## Screenshots
+
+<img src="docs/images/library-page.png" alt="The game's page in the Steam library, with banner, logo, Play button and achievements" width="100%">
 
 <table>
   <tr>
@@ -34,7 +36,9 @@ with a launch option window, an achievements page and unlock popups, styled to m
   </tr>
 </table>
 
-<sub>Real windows in Steam. The game artwork shown belongs to Rockstar Games and is not part of the tool.</sub>
+> [!NOTE]
+> These are real windows in Steam, shown with the **Claude Theft Auto** parody look and plain trophies.
+> Want the official GTA VI cover, banner, logo and achievement pictures instead? Run `Download pictures.cmd` and choose **1**. See [Pictures](docs/pictures.md).
 
 ## Features
 
@@ -48,7 +52,7 @@ with a launch option window, an achievements page and unlock popups, styled to m
     <td valign="top"><b>🔍 Finds ports for you</b><br>Searches your drives, so you do not have to look for a single .exe.</td>
   </tr>
   <tr>
-    <td valign="top"><b>🖼️ Artwork in one click</b><br><code>Download pictures.cmd</code> gets the cover, banner, logo and wide cover. See <a href="docs/pictures.md">Pictures</a>.</td>
+    <td valign="top"><b>🖼️ Two looks</b><br><code>Download pictures.cmd</code> sets the official artwork or the Claude Theft Auto parody. See <a href="docs/pictures.md">Pictures</a>.</td>
     <td valign="top"><b>🔁 Survives restarts</b><br>A small helper puts the page back after Steam or Windows restarts.</td>
   </tr>
 </table>
@@ -59,7 +63,7 @@ These are not real Steam achievements: they show up in Steam on your PC, but not
 
 1. Install [Node.js](https://nodejs.org) 22 or newer.
 2. [Download ViceDeck](https://github.com/m0nxyz/vicedeck/archive/refs/heads/main.zip) and unpack it into a folder you will keep. Steam starts the game from there.
-3. Optional: run **`Download pictures.cmd`** for the artwork.
+3. Optional: run **`Download pictures.cmd`** and choose a look: official or Claude Theft Auto.
 4. Run **`Add GTA VI to Steam.cmd`** and press Enter to add every port it found.
 5. Open Steam and press **Play**.
 
@@ -118,6 +122,7 @@ Curious about the details? Read [How it works](docs/how-it-works.md).
 - **[Taiga Launcher](https://github.com/GabrielTaiga/Taiga-Launcher-for-Steam)** by Taiga (GabrielTaiga). ViceDeck is based on its code. Modified, not an official release.
 - **[SumoNoir](https://github.com/Sumo1433)** for the Achievements mod and its achievement ids.
 - **nativecoruscant, r_dsgnd and mipai** for the artwork they shared on [SteamGridDB](https://www.steamgriddb.com/game/5309313).
+- **Claude Theft Auto** is a fan parody that went around online. Its maker is unknown to us. Is it yours? [Tell us](https://github.com/m0nxyz/vicedeck/issues/new/choose) and we will credit you or take it out.
 - **[PSNProfiles](https://psnprofiles.com/trophies/43531-grand-theft-auto-vi)** for the trophy list and PS5 rarity.
 
 ## License
